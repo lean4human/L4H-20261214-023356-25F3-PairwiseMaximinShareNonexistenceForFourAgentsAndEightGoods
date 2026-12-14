@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist strictly positive integer weights $w_{i,g}$ for four agents and eight indivisible goods",
+      "id": "positive-profile",
+      "lean_fragment": "∃ w : Fin 4 → Fin 8 → Nat,\n    (∀ i g, 0 < w i g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the additive valuations $v_i(S)=\\sum_{g\\in S} w_{i,g}$",
+      "id": "additive-value",
+      "lean_fragment": "let value := fun (i : Fin 4) (S : Finset (Fin 8)) => ∑ g ∈ S, w i g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete allocation $(A_0,A_1,A_2,A_3)$ is a labeled partition of all eight goods. Bundles may be empty.",
+      "id": "complete-allocation",
+      "lean_fragment": "∀ owner : Fin 8 → Fin 4,\n      let bundle := fun (i : Fin 4) => Finset.univ.filter (fun g => owner g = i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "PMMS requires the following inequality for every ordered pair $i\\ne j$.\n\n$$\nv_i(A_i)\\ge \\max_{T\\subseteq A_i\\cup A_j}\n\\min\\bigl\\{v_i(T),\\,v_i((A_i\\cup A_j)\\setminus T)\\bigr\\}.\n$$",
+      "id": "pmms-benchmark",
+      "lean_fragment": "value i (bundle i) < min (value i T) (value i (pool \\ T))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An allocation fails PMMS exactly when an ordered pair has a split of its pooled bundles whose two sides both have strictly greater value to agent $i$ than $A_i$.",
+      "id": "failure-certificate",
+      "lean_fragment": "∃ i j : Fin 4,\n        let pool := bundle i ∪ bundle j\n        i ≠ j ∧ ∃ T : Finset (Fin 8), T ⊆ pool ∧\n          value i (bundle i) < min (value i T) (value i (pool \\ T))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist strictly positive integer weights $w_{i,g}$ for four agents and eight indivisible goods such that the additive valuations $v_i(S)=\\sum_{g\\in S} w_{i,g}$ admit no complete pairwise maximin share (PMMS) allocation?",
+      "id": "no-pmms-allocation",
+      "lean_fragment": "∃ w : Fin 4 → Fin 8 → Nat,\n    (∀ i g, 0 < w i g) ∧\n    ∀ owner : Fin 8 → Fin 4,\n      let bundle := fun (i : Fin 4) => Finset.univ.filter (fun g => owner g = i)\n      let value := fun (i : Fin 4) (S : Finset (Fin 8)) => ∑ g ∈ S, w i g\n      ∃ i j : Fin 4,\n        let pool := bundle i ∪ bundle j\n        i ≠ j ∧ ∃ T : Finset (Fin 8), T ⊆ pool ∧\n          value i (bundle i) < min (value i T) (value i (pool \\ T))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c987c4afb0ac56d40e969bdff7237b86012172ff",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the eight-good question as the existence of one positive integer additive profile for which every complete allocation has a strict two-way cut witness.",
+      "credit": "Haoyu Wu, Zhe Hou, and Jin Song Dong pose the question and define pairwise maximin share in their December 2026 preprint.",
+      "motivation": "The first open question asks where positive additive valuations begin to rule out pairwise maximin share and singles out the four-agent case with eight goods.",
+      "statement": "Do there exist strictly positive integer weights $w_{i,g}$ for four agents and eight indivisible goods such that the additive valuations $v_i(S)=\\sum_{g\\in S} w_{i,g}$ admit no complete pairwise maximin share (PMMS) allocation?\n\nWu, Hou, and Dong explicitly list this case in their first open question. “First, locate $m^\\star_{V_{\\mathrm{add}}^{>0}}(n)$ within $[n+3,n+6]$, resolving $(4,8)$ and $(4,9)$.”",
+      "title": "Pairwise Maximin Share Nonexistence for Four Agents and Eight Goods"
+    },
+    "zh": {
+      "contribution": "冻结命题把八件物品这项子问表述为一组正整数加性估值的存在性，要求每个完整分配都有一个见证严格违反成对最大最小份额的二分。",
+      "credit": "Haoyu Wu、Zhe Hou 和 Jin Song Dong 在二〇二六年十二月的预印本中提出该问题并给出成对最大最小份额的定义。",
+      "motivation": "论文第一条开放问题探讨严格正的加性估值从何种规模开始可能排除成对最大最小份额，并明确列出四人八件物品的情形。",
+      "statement": "四位参与者对八件不可分物品的加性估值为 $v_i(S)=\\sum_{g\\in S} w_{i,g}$，其中每项权重 $w_{i,g}$ 都是正整数。是否存在这样一组估值，使得没有任何完整分配满足成对最大最小份额（PMMS）？\n\nHaoyu Wu、Zhe Hou 和 Jin Song Dong 在第一条开放问题中明确列出这一情形。原句为“在 $[n+3,n+6]$ 内确定 $m^\\star_{V_{\\mathrm{add}}^{>0}}(n)$，并解决 $(4,8)$ 和 $(4,9)$ 两个情形。”",
+      "title": "四位参与者与八件物品的成对最大最小份额反例"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-023356-25F3-PairwiseMaximinShareNonexistenceForFourAgentsAndEightGoods",
+  "review_scope": {
+    "boundary_cases": "Empty bundles and empty cut sides are allowed. Zero benchmarks are automatic for all nonnegative own values. Equality meets PMMS. The pair must have distinct labels and the cut must be contained in the pool.",
+    "correspondence": {
+      "conclusion": "One profile defeats every complete allocation. For each allocation, an ordered distinct pair has a pooled subset and its complement both valued by the first agent strictly above that agent’s own bundle.",
+      "correspondence": "Owner functions are in bijection with complete labelled partitions. The additive sums evaluate both sides in the observer’s row. A strict failure against the finite maximum is equivalent to a strict failure against the minimum of the two values for an attaining cut.",
+      "definitions": "Section 2 and Definition 1, printed page 3, define positive additive singleton weights, complete labelled partitions with empty parts allowed, the finite two-way maximin benchmark, and the PMMS inequality for every ordered distinct pair.",
+      "hypotheses": "There are exactly four agents and eight goods. Every one of the thirty-two weights is strictly positive. The target’s integer domain preserves the source’s existence question over positive real weights.",
+      "reviewer": "site-review-9RYosuhhu36fyYuc6G3nx6gQdNp_MJmnEkViePfj1BA",
+      "scope": "The registered target is the four-agent eight-good nonexistence question. The general threshold interval and the four-agent nine-good case appear as source context. The manuscript uses an ordinary V for the valuation class in the quotation, where the PDF uses a calligraphic V. The class, interval, and sizes agree.",
+      "source_statement": "Wu, Hou, and Dong, arXiv:2612.14349v1, Section 6, printed page 7, right column, first open question. That sentence asks for the positive additive threshold within the stated interval and expressly lists the four-agent eight-good and four-agent nine-good cases. The frozen proposition selects the former."
+    },
+    "dependencies": "The target imports Mathlib and uses finite sets, natural numbers, sums, and order. Source correspondence uses Section 2 and Definition 1, the finite attainment of the benchmark, and rational approximation with common-denominator scaling.",
+    "domains": "The profile is a function from Fin 4 and Fin 8 to Nat with strictly positive entries. Allocations are total maps from Fin 8 to Fin 4. Splits use finite subsets of the pooled bundles.",
+    "nonvacuity": "There are thirty-two weight coordinates and sixty-five thousand five hundred thirty-six allocation functions. The unit profile and constant allocation functions give inhabitants of the quantified domains. This establishes that the quantifiers have the intended domains.",
+    "preparer": "site-publication-c987c4afb0ac56d40e969bdff7237b86012172ff",
+    "reviewer": "site-review-9RYosuhhu36fyYuc6G3nx6gQdNp_MJmnEkViePfj1BA",
+    "source_sha256": "ec45d900b42a62c8b685491d705603ed07dd860fb6488497c4f1a82423327bea",
+    "target_digest": "6cdd96a8f5b458f3feeba2c6beebb247d67ad527bf2923115e6f8d0849b2860f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haoyu Wu",
+      "Zhe Hou",
+      "Jin Song Dong"
+    ],
+    "locator": "Section 6, printed page 7, right column, first open question, four-agent eight-good case",
+    "path": "README.md",
+    "prior_credit": "Haoyu Wu, Zhe Hou, and Jin Song Dong explicitly list the four-agent eight-good case in their first open question.",
+    "revision": "c987c4afb0ac56d40e969bdff7237b86012172ff",
+    "sha256": "ec45d900b42a62c8b685491d705603ed07dd860fb6488497c4f1a82423327bea"
+  },
+  "source_digest": "ec45d900b42a62c8b685491d705603ed07dd860fb6488497c4f1a82423327bea",
+  "sources": {
+    "README.md": {
+      "sha256": "ec45d900b42a62c8b685491d705603ed07dd860fb6488497c4f1a82423327bea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∃ w : Fin 4 → Fin 8 → Nat,\n    (∀ i g, 0 < w i g) ∧\n    ∀ owner : Fin 8 → Fin 4,\n      let bundle := fun (i : Fin 4) => Finset.univ.filter (fun g => owner g = i)\n      let value := fun (i : Fin 4) (S : Finset (Fin 8)) => ∑ g ∈ S, w i g\n      ∃ i j : Fin 4,\n        let pool := bundle i ∪ bundle j\n        i ≠ j ∧ ∃ T : Finset (Fin 8), T ⊆ pool ∧\n          value i (bundle i) < min (value i T) (value i (pool \\ T))\n",
+    "state": "preparing",
+    "target_digest": "6cdd96a8f5b458f3feeba2c6beebb247d67ad527bf2923115e6f8d0849b2860f"
+  },
+  "target_id": "proposition"
+}

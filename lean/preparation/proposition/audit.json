@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 4 and Fin 8 have their full stated cardinalities. Zero weights are excluded by the strict inequality.",
+      "clause": "positive-profile",
+      "conclusion": "A single profile must witness nonexistence across all complete allocations.",
+      "definitions": "Fin 4 and Fin 8 give four labelled agents and eight labelled goods. Natural numbers with the strict positivity test give positive integers.",
+      "dependencies": "The paper permits positive real weights. Positive rational approximation of a finite set of strict linear inequalities, followed by common positive scaling, establishes equivalence for this existence question.",
+      "hypotheses": "All thirty-two singleton weights are strictly positive.",
+      "nonvacuity": "A constant unit matrix satisfies positivity, so the profile domain itself is inhabited.",
+      "quantifiers": "One weight matrix is chosen existentially before the allocation quantifier, with positivity for every agent and every good.",
+      "scope_and_credit": "This is the four-agent eight-good case listed by Wu, Hou, and Dong in the first open question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set sums to zero and each good of a bundle is counted once.",
+      "clause": "additive-value",
+      "conclusion": "The same value function is used for the observer’s own bundle and both cut sides.",
+      "definitions": "Value is the sum of the same singleton weights over the given bundle, as in Section 2.",
+      "dependencies": "Finite sums over natural numbers preserve their values and comparisons under the embedding into the reals.",
+      "hypotheses": "Weights come from the single positive profile.",
+      "nonvacuity": "All values are finite sums, including when the cut uses the entire pool.",
+      "quantifiers": "The sum uses the observing agent and each good of the supplied finite set.",
+      "scope_and_credit": "This clause formalizes the authors’ strictly positive additive valuation class at the selected size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unused label has an empty fiber. An allocation putting every good with one agent is included.",
+      "clause": "complete-allocation",
+      "conclusion": "Every complete labelled partition is represented by its unique owner function.",
+      "definitions": "Each bundle is the finite fiber of its label. The fibers form a labelled partition of all the goods.",
+      "dependencies": "Membership in a fiber is equivalent to the corresponding owner equality.",
+      "hypotheses": "Every good has one owner. The owner function need not be surjective.",
+      "nonvacuity": "There are four to the eighth such functions, including constant functions.",
+      "quantifiers": "The statement ranges universally over every total function from the eight goods to the four agents.",
+      "scope_and_credit": "The allocation convention is Section 2 of the cited paper and applies to the first open question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset and the whole pool are included. If the benchmark is zero, nonnegative own value makes the PMMS inequality automatic.",
+      "clause": "pmms-benchmark",
+      "conclusion": "Own value falls below the maximum exactly when it is strictly below the smaller side of at least one available split.",
+      "definitions": "The benchmark maximizes the smaller side value over all subsets of the pooled bundles and their relative complements.",
+      "dependencies": "This uses exact PMMS at alpha equal to one in Definition 1 and the preceding two-way maximin formula.",
+      "hypotheses": "The observer is the first agent of the pair. Each candidate split is a subset and its complement within the same pool.",
+      "nonvacuity": "The subset family is finite and contains the empty set even for an empty pool, so the maximum is attained.",
+      "quantifiers": "Definition 1 imposes the weak inequality for every ordered pair of distinct agents. Its negation witnesses a single ordered pair.",
+      "scope_and_credit": "This clause uses the exact PMMS benchmark from Wu, Hou, and Dong.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty side has value zero and equality with either side gives no strict failure. Equal agent labels are excluded.",
+      "clause": "failure-certificate",
+      "conclusion": "The witness certifies failure of exact PMMS for that allocation.",
+      "definitions": "The pool is the union of the two bundles. The subset condition and relative complement give a disjoint exhaustive bipartition.",
+      "dependencies": "Negating the universal PMMS requirement and using the finite attaining maximum gives precisely this witness.",
+      "hypotheses": "Both sides and the own bundle are evaluated by the first agent. The strict inequality against the minimum is equivalent to two strict inequalities.",
+      "nonvacuity": "All ordered distinct pairs and their cuts are allowed, including comparisons in either direction.",
+      "quantifiers": "For each allocation, one may choose its own ordered distinct pair and its own witnessing subset.",
+      "scope_and_credit": "This is a witness for the first open question at the frozen size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty bundles, all legitimate cuts, and ties at the PMMS boundary are handled by the allocation and witness clauses.",
+      "clause": "no-pmms-allocation",
+      "conclusion": "No complete allocation of the chosen profile satisfies exact PMMS.",
+      "definitions": "Four agents, eight goods, additive bundle sums, complete labelled partitions, and exact PMMS have the meanings checked in the preceding clauses.",
+      "dependencies": "Definition 1 and finite existential transfer from real to integer weights suffice for the source correspondence.",
+      "hypotheses": "Only the fixed size and positivity of the additive weights restrict the profile.",
+      "nonvacuity": "The allocation quantifier ranges over an inhabited finite space, and the positive profile domain is inhabited.",
+      "quantifiers": "There exists one positive additive profile such that every complete allocation has an ordered distinct pair and a strict cut witness.",
+      "scope_and_credit": "The surrounding quotation names both fixed sizes and the general threshold problem. The full Lean target covers the explicitly selected eight-good case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e759c216bd22d1b26218e9412836f4b272850e16998abd7dedf7c2f6977a7ab7",
+  "repository": "lean4human/L4H-20261214-023356-25F3-PairwiseMaximinShareNonexistenceForFourAgentsAndEightGoods",
+  "reviewer_operation": "site-review-9RYosuhhu36fyYuc6G3nx6gQdNp_MJmnEkViePfj1BA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The cited first question directly isolates the four-agent eight-good case. Definition 1 supplies exact PMMS at alpha one for every ordered distinct pair. Every complete labelled partition, including those with empty bundles, is represented by exactly one owner function, and every subset of a pool specifies a two-way split. The benchmark is the maximum of a nonempty finite set, so failure of exact PMMS is equivalent to the stated strict cut witness. For the real-to-integer direction, fix a positive real counterexample and choose one witness for each of the finitely many allocations. All singleton positivity conditions and both strict value differences for each chosen cut are finitely many strict linear inequalities in the weights. They remain true in a sufficiently small neighborhood. Choose rational weights there and clear a common positive denominator. Positive integer weights embed into the reals for the reverse direction. The result preserves the same fixed size and every complete allocation. The other fixed size and the general threshold are context from the cited sentence. The English and Chinese frozen formulas express the same additive values and PMMS benchmark. The quotation transcribes the class symbol with an ordinary V in both locales. The PDF uses a calligraphic V. This typesetting difference leaves the referenced positive additive class unchanged.",
+  "source_digest": "ec45d900b42a62c8b685491d705603ed07dd860fb6488497c4f1a82423327bea",
+  "target_id": "proposition"
+}
