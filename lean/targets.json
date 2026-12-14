@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-023356-25F3-PairwiseMaximinShareNonexistenceForFourAgentsAndEightGoods",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6cdd96a8f5b458f3feeba2c6beebb247d67ad527bf2923115e6f8d0849b2860f",
+      "source": {
+        "revision": "c987c4afb0ac56d40e969bdff7237b86012172ff",
+        "path": "README.md",
+        "sha256": "ec45d900b42a62c8b685491d705603ed07dd860fb6488497c4f1a82423327bea",
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, printed page 7, right column, first open question, four-agent eight-good case",
+        "prior_credit": "Haoyu Wu, Zhe Hou, and Jin Song Dong explicitly list the four-agent eight-good case in their first open question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist strictly positive integer weights $w_{i,g}$ for four agents and eight indivisible goods such that the additive valuations $v_i(S)=\\sum_{g\\in S} w_{i,g}$ admit no complete pairwise maximin share (PMMS) allocation?\n\nWu, Hou, and Dong explicitly list this case in their first open question. “First, locate $m^\\star_{V_{\\mathrm{add}}^{>0}}(n)$ within $[n+3,n+6]$, resolving $(4,8)$ and $(4,9)$.”",
+          "title": "Pairwise Maximin Share Nonexistence for Four Agents and Eight Goods",
+          "value": "Freezes the four-agent eight-good case as the existence of a strictly positive integer additive profile that defeats every complete allocation under exact PMMS."
+        },
+        "zh": {
+          "statement": "四位参与者对八件不可分物品的加性估值为 $v_i(S)=\\sum_{g\\in S} w_{i,g}$，其中每项权重 $w_{i,g}$ 都是正整数。是否存在这样一组估值，使得没有任何完整分配满足成对最大最小份额（PMMS）？\n\nHaoyu Wu、Zhe Hou 和 Jin Song Dong 在第一条开放问题中明确列出这一情形。原句为“在 $[n+3,n+6]$ 内确定 $m^\\star_{V_{\\mathrm{add}}^{>0}}(n)$，并解决 $(4,8)$ 和 $(4,9)$ 两个情形。”",
+          "title": "四位参与者与八件物品的成对最大最小份额反例",
+          "value": "将四人八件物品这一格冻结为正整数加性估值的存在命题，要求每一种完整分配都违反精确 PMMS。"
+        }
+      }
+    }
+  }
 }
