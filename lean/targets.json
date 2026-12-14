@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6cdd96a8f5b458f3feeba2c6beebb247d67ad527bf2923115e6f8d0849b2860f",
-      "source": {
-        "revision": "c987c4afb0ac56d40e969bdff7237b86012172ff",
-        "path": "README.md",
-        "sha256": "ec45d900b42a62c8b685491d705603ed07dd860fb6488497c4f1a82423327bea",
-        "authors": [
-          "Haoyu Wu",
-          "Zhe Hou",
-          "Jin Song Dong"
-        ],
-        "locator": "Section 6, printed page 7, right column, first open question, four-agent eight-good case",
-        "prior_credit": "Haoyu Wu, Zhe Hou, and Jin Song Dong explicitly list the four-agent eight-good case in their first open question."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist strictly positive integer weights $w_{i,g}$ for four agents and eight indivisible goods such that the additive valuations $v_i(S)=\\sum_{g\\in S} w_{i,g}$ admit no complete pairwise maximin share (PMMS) allocation?\n\nWu, Hou, and Dong explicitly list this case in their first open question. “First, locate $m^\\star_{V_{\\mathrm{add}}^{>0}}(n)$ within $[n+3,n+6]$, resolving $(4,8)$ and $(4,9)$.”",
@@ -37,7 +23,45 @@
           "title": "四位参与者与八件物品的成对最大最小份额反例",
           "value": "将四人八件物品这一格冻结为正整数加性估值的存在命题，要求每一种完整分配都违反精确 PMMS。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Empty bundles and empty cut sides are allowed. Zero benchmarks are automatic for all nonnegative own values. Equality meets PMMS. The pair must have distinct labels and the cut must be contained in the pool.",
+        "correspondence": {
+          "conclusion": "One profile defeats every complete allocation. For each allocation, an ordered distinct pair has a pooled subset and its complement both valued by the first agent strictly above that agent’s own bundle.",
+          "correspondence": "Owner functions are in bijection with complete labelled partitions. The additive sums evaluate both sides in the observer’s row. A strict failure against the finite maximum is equivalent to a strict failure against the minimum of the two values for an attaining cut.",
+          "definitions": "Section 2 and Definition 1, printed page 3, define positive additive singleton weights, complete labelled partitions with empty parts allowed, the finite two-way maximin benchmark, and the PMMS inequality for every ordered distinct pair.",
+          "hypotheses": "There are exactly four agents and eight goods. Every one of the thirty-two weights is strictly positive. The target’s integer domain preserves the source’s existence question over positive real weights.",
+          "reviewer": "site-review-9RYosuhhu36fyYuc6G3nx6gQdNp_MJmnEkViePfj1BA",
+          "scope": "The registered target is the four-agent eight-good nonexistence question. The general threshold interval and the four-agent nine-good case appear as source context. The manuscript uses an ordinary V for the valuation class in the quotation, where the PDF uses a calligraphic V. The class, interval, and sizes agree.",
+          "source_statement": "Wu, Hou, and Dong, arXiv:2612.14349v1, Section 6, printed page 7, right column, first open question. That sentence asks for the positive additive threshold within the stated interval and expressly lists the four-agent eight-good and four-agent nine-good cases. The frozen proposition selects the former."
+        },
+        "dependencies": "The target imports Mathlib and uses finite sets, natural numbers, sums, and order. Source correspondence uses Section 2 and Definition 1, the finite attainment of the benchmark, and rational approximation with common-denominator scaling.",
+        "domains": "The profile is a function from Fin 4 and Fin 8 to Nat with strictly positive entries. Allocations are total maps from Fin 8 to Fin 4. Splits use finite subsets of the pooled bundles.",
+        "evidence": {
+          "audit_sha256": "c3c32016a8b13842e22656ea7f0347dfca8d6f0e595eae99713c503d9315e4c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e759c216bd22d1b26218e9412836f4b272850e16998abd7dedf7c2f6977a7ab7"
+        },
+        "nonvacuity": "There are thirty-two weight coordinates and sixty-five thousand five hundred thirty-six allocation functions. The unit profile and constant allocation functions give inhabitants of the quantified domains. This establishes that the quantifiers have the intended domains.",
+        "preparer": "site-publication-c987c4afb0ac56d40e969bdff7237b86012172ff",
+        "reviewer": "site-review-9RYosuhhu36fyYuc6G3nx6gQdNp_MJmnEkViePfj1BA",
+        "source_sha256": "ec45d900b42a62c8b685491d705603ed07dd860fb6488497c4f1a82423327bea",
+        "target_digest": "6cdd96a8f5b458f3feeba2c6beebb247d67ad527bf2923115e6f8d0849b2860f"
+      },
+      "source": {
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, printed page 7, right column, first open question, four-agent eight-good case",
+        "path": "README.md",
+        "prior_credit": "Haoyu Wu, Zhe Hou, and Jin Song Dong explicitly list the four-agent eight-good case in their first open question.",
+        "revision": "c987c4afb0ac56d40e969bdff7237b86012172ff",
+        "sha256": "ec45d900b42a62c8b685491d705603ed07dd860fb6488497c4f1a82423327bea"
+      },
+      "state": "ready",
+      "target_digest": "6cdd96a8f5b458f3feeba2c6beebb247d67ad527bf2923115e6f8d0849b2860f"
     }
   }
 }
